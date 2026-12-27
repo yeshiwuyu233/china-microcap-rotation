@@ -4,18 +4,24 @@
 
 **A Quantitative Research & Backtesting Framework for China A-Share Microcap Timing (2013–2026)**
 
-[English](README.md) · [简体中文](README.zh-CN.md)
+**English** · [简体中文](README.zh-CN.md)
 
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
-[![Polars](https://img.shields.io/badge/Engine-Polars-CD792C)](requirements.txt)
-[![License: MIT](https://img.shields.io/badge/License-MIT-0D9488.svg)](LICENSE)
-[![Backtest Sample](https://img.shields.io/badge/Sample-2013--12--31%20to%202026--04--30-0F2942)](results/monthly/metrics.csv)
+[![Sample](https://img.shields.io/badge/Sample-2013--2026-1B365D?style=flat-square)](results/monthly/metrics.csv)
+[![Engine](https://img.shields.io/badge/Engine-Polars-2A7B88?style=flat-square)](requirements.txt)
+[![Deliverables](https://img.shields.io/badge/Reports-EN_%2B_ZH_PDF_%2B_Deck-C8962E?style=flat-square)](reports)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square)](pyproject.toml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-64748B?style=flat-square)](LICENSE)
+
+[Overview](#overview) · [Empirical Highlights](#key-empirical-highlights-dec-2013--apr-2026) · [Visual Walkthrough](#visual-walkthrough) · [Architecture](#strategy-architecture) · [Quick Start](#quick-start)
 
 [Research Report (EN PDF)](reports/China_Microcap_Rotation_Report_EN.pdf) · [研究报告 (中文 PDF)](reports/China_Microcap_Rotation_Report_ZH.pdf) · [Presentation Deck (PDF)](reports/China_Microcap_Rotation_Deck.pdf) · [Methodology](docs/methodology.md)
 
 </div>
 
 ---
+
+**Author:** Chenhao Xi (NYU Stern MS in Quantitative Finance)  
+**Backtest Window:** `2013-12-31` to `2026-04-30` (`2,997` trading days · strict `T → T+1 → T+2` causal execution · `10 bps` one-way transaction cost)
 
 ## Overview
 
@@ -110,7 +116,8 @@ Daily A-Share Panel (2009–2026)
 ```text
 china-microcap-rotation/
 ├── README.md                              # English overview (this file)
-├── README.zh-CN.md                        # 中文完整说明
+├── README.zh-CN.md                        # Simplified Chinese documentation
+├── LICENSE                                # MIT License
 ├── config/
 │   ├── research.json                      # Backtest dates, rolling window, fee, gold weights
 │   └── mysql.example.json                 # Sanitized MySQL template (optional audit only)
@@ -178,13 +185,14 @@ python scripts/generate_charts.py --run-dir outputs/run-<timestamp> --out-dir as
 
 ---
 
-## Honest Limitations & Research Disclaimer
+## Honest Limitations, Disclaimer & License
 
 - **Index Backfill History:** Wind launched `8841431.WI` live in March 2021; earlier levels are backfilled (post-2021 live years still outperformed 50/50 in every year through April 2026).
 - **Reconstruction Tracking Error:** Our locally simulated bottom-400 index achieves **99.49%** daily correlation with `8841431.WI` and **3.48%** annualized tracking error (largest deviation on `2015-07-10`) due to missing standalone historical suspension/resumption and delisting-risk warning tables.
 - **Fixed-Snapshot Industry Mapping:** Shenwan Level-1 industries are backfilled from a fixed snapshot, introducing mild look-ahead risk into the industry diffusion sub-indicator.
 - **Execution Friction & Capacity:** A-share daily `±10% / ±20%` price limits can constrain T+1 exits during extreme microcap sell-offs; live institutional mandates should add hysteresis buffers (e.g., `0.55 / 0.45`) or continuous score weighting and execute microcap baskets via multi-day VWAP/TWAP to stay below the **22.0 bps** one-way microcap breakeven.
-- **Not Investment Advice:** This repository is strictly for quantitative research and educational purposes. Historical backtest performance does not guarantee future results.
+- **Disclaimer:** This repository is strictly for quantitative research and educational purposes. Historical backtest performance does not guarantee future results.
+- **License:** Source code is released under the [MIT License](LICENSE).
 
 ---
 

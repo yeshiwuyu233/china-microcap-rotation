@@ -4,18 +4,24 @@
 
 **基于市场宽度、边际主动资金流与黄金分散化的量化研究与回测框架（2013–2026）**
 
-[English](README.md) · [简体中文](README.zh-CN.md)
+[English](README.md) · **简体中文**
 
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
-[![Polars](https://img.shields.io/badge/Engine-Polars-CD792C)](requirements.txt)
-[![License: MIT](https://img.shields.io/badge/License-MIT-0D9488.svg)](LICENSE)
-[![回测区间](https://img.shields.io/badge/%E5%9B%9E%E6%B5%8B%E5%8C%BA%E9%97%B4-2013--12--31%20%E8%87%B3%202026--04--30-0F2942)](results/monthly/metrics.csv)
+[![Sample](https://img.shields.io/badge/回测区间-2013--2026-1B365D?style=flat-square)](results/monthly/metrics.csv)
+[![Engine](https://img.shields.io/badge/引擎-Polars-2A7B88?style=flat-square)](requirements.txt)
+[![Deliverables](https://img.shields.io/badge/成果-中英研报_%2B_PPT-C8962E?style=flat-square)](reports)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square)](pyproject.toml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-64748B?style=flat-square)](LICENSE)
+
+[项目简介](#项目简介) · [实证表现](#核心实证表现2013-12-31-至-2026-04-30) · [结果可视化](#核心结果可视化) · [策略框架](#策略框架总览) · [快速开始](#快速开始)
 
 [研究报告 (中文 PDF)](reports/China_Microcap_Rotation_Report_ZH.pdf) · [Research Report (EN PDF)](reports/China_Microcap_Rotation_Report_EN.pdf) · [演示文稿 (PDF)](reports/China_Microcap_Rotation_Deck.pdf) · [实现口径](docs/methodology.zh-CN.md)
 
 </div>
 
 ---
+
+**作者：** 奚晨皓（NYU Stern 量化金融理学硕士在读）  
+**回测区间：** `2013-12-31` 至 `2026-04-30`（`2,997` 个交易日 · 严格 `T → T+1 → T+2` 因果执行 · 单边 `10 bps` 交易费用）
 
 ## 项目简介
 
@@ -111,6 +117,7 @@
 china-microcap-rotation/
 ├── README.md                              # 英文首页
 ├── README.zh-CN.md                        # 中文首页（本文件）
+├── LICENSE                                # MIT 开源协议
 ├── config/
 │   ├── research.json                      # 回测区间、滚动窗口、费率与黄金权重配置
 │   └── mysql.example.json                 # MySQL 模板配置（仅 audit 模式可选）
@@ -178,13 +185,14 @@ python scripts/generate_charts.py --run-dir outputs/run-<timestamp> --out-dir as
 
 ---
 
-## 局限性与免责声明
+## 局限性、免责声明与开源协议
 
 - **指数历史回溯区间：** 万得微盘股指数（`8841431.WI`）于 2021 年 3 月正式发布，此前为历史回溯数据（但 2021 年后的实盘样本中，策略依然每年跑赢 50/50 基准）。
 - **模拟组合跟踪误差：** 本地重建最小 400 只模拟组合与万得指数日收益相关性为 **99.49%**，年化跟踪误差 **3.48%**（最大单日偏差出现在 `2015-07-10`），主因是缺少独立的历史停复牌与退市风险警示数据表。
 - **行业固定快照回填：** 申万一级行业采用按股票固定快照回填，可能为行业扩散子指标引入轻微前视风险。
 - **涨跌停与实盘容量约束：** A 股 `±10% / ±20%` 涨跌停板制度在极端流动性踩踏期间可能限制 T+1 日完全退出。实盘落地建议引入阈值缓冲带（如 `0.55 / 0.45`）或连续权重映射，并通过多日 VWAP/TWAP 拆单将微盘单边冲击成本控制在 **22.0 bps** 盈亏平衡线以内。
 - **研究免责声明：** 本项目仅供量化策略研究与学术交流，不构成任何投资建议；历史回测业绩不代表未来表现。
+- **开源协议：** 源代码遵循 [MIT License](LICENSE)。
 
 ---
 
