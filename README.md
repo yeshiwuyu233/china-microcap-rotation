@@ -185,13 +185,13 @@ python scripts/generate_charts.py --run-dir outputs/run-<timestamp> --out-dir as
 
 ---
 
-## Honest Limitations, Disclaimer & License
+## Honest Limitations, Research Disclaimer & License
 
 - **Index Backfill History:** Wind launched `8841431.WI` live in March 2021; earlier levels are backfilled (post-2021 live years still outperformed 50/50 in every year through April 2026).
 - **Reconstruction Tracking Error:** Our locally simulated bottom-400 index achieves **99.49%** daily correlation with `8841431.WI` and **3.48%** annualized tracking error (largest deviation on `2015-07-10`) due to missing standalone historical suspension/resumption and delisting-risk warning tables.
 - **Fixed-Snapshot Industry Mapping:** Shenwan Level-1 industries are backfilled from a fixed snapshot, introducing mild look-ahead risk into the industry diffusion sub-indicator.
 - **Execution Friction & Capacity:** A-share daily `±10% / ±20%` price limits can constrain T+1 exits during extreme microcap sell-offs; live institutional mandates should add hysteresis buffers (e.g., `0.55 / 0.45`) or continuous score weighting and execute microcap baskets via multi-day VWAP/TWAP to stay below the **22.0 bps** one-way microcap breakeven.
-- **Disclaimer:** This repository is strictly for quantitative research and educational purposes. Historical backtest performance does not guarantee future results.
+- **Not Investment Advice:** This repository is strictly for quantitative research and educational purposes. Historical backtest performance does not guarantee future results.
 - **License:** Source code is released under the [MIT License](LICENSE).
 
 ---
