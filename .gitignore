@@ -1,0 +1,14 @@
+# Local data and run artifacts (excluded from repository)
+/data/
+/outputs/
+/.venv/
+/config/*.local.json
+
+# Python & OS artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.DS_Store
+~$*.pptx
+~$*.docx

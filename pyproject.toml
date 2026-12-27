@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "china-microcap-rotation"
+version = "1.0.0"
+description = "Dual-dimension style-rotation strategy for China's A-share microcaps with gold diversification"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "polars==1.44.2",
+    "PyMySQL==1.2.3",
+]
+
+[project.optional-dependencies]
+charts = [
+    "matplotlib>=3.8.0",
+    "pandas>=2.0.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["microcap*"]
