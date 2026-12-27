@@ -39,6 +39,7 @@ We build an auditable daily A-share research panel spanning **2009 through April
 Adapting the quantitative framework of Industrial Securities (2026), we develop two independent signal families—each capturing a distinct economic condition required for microcap outperformance—and evaluate them both standalone and combined:
 
 **Dimension 1 — Market Breadth (50% weight):** Measures whether equity gains are diffusing broadly across stocks and sectors (favorable for realizing microcap lottery skewness) rather than concentrating in mega-cap leaders:
+
 1. *MA20 Trend Breadth ($B^{\text{MA20}}_t$):* Fraction of non-ST A-share stocks listed $>180$ calendar days whose backward-adjusted close $P^{\text{adj}}_{i,t}$ exceeds its 20-day simple moving average:
    $$B^{\text{MA20}}_t = \frac{1}{N_t}\sum_{i \in U_t}\mathbf{1}\!\left(P^{\text{adj}}_{i,t} > \frac{1}{20}\sum_{k=0}^{19}P^{\text{adj}}_{i,t-k}\right)$$
 2. *Weight Diffusion ($B^{\text{Spread}}_t$):* 20-day compounded return of a local equal-weight all-A portfolio (using strictly consecutive trading-session returns to prevent suspension-reopening distortion) minus the 20-day CSI 300 Total Return.
@@ -60,10 +61,11 @@ where $S^{\text{Breadth}}_t$ averages the three breadth percentiles and $S^{\tex
 
 ### 2.3 Execution Protocol, Transaction Costs, and Gold Overlay
 
-Every trading strategy obeys a strict **$T \to T+1 \to T+2$** execution protocol eliminating look-ahead bias:
-- **Signal ($T$ close):** If $S_T > 0.50$, target 100% Wind Microcap (`1`); if $S_T < 0.50$, target 100% CSI 300 Total Return (`0`). Exact ties (`0.50`) or missing values carry forward the prior signal; the portfolio initializes in CSI 300 on December 31, 2013.
-- **Execution ($T+1$ close):** Rebalancing occurs at the next session's close. Two-way nominal turnover is $\text{TO}_t = 2\,|w^{\text{close}}_t - w^{\text{ret}}_t|$ (200% on a full style switch), incurring a **10 bps one-way fee per equity leg** ($f = 0.001$, or 20 bps per full switch).
-- **Return Accrual ($T+2$):** Net daily portfolio return is $r^{\text{net}}_t = (1 + w^{\text{ret}}_t r_{\text{micro},t} + (1 - w^{\text{ret}}_t) r_{\text{csi},t})(1 - f \cdot \text{TO}_t) - 1$.
+Every trading strategy obeys a strict **T → T+1 → T+2** execution protocol eliminating look-ahead bias:
+
+- **Signal (T close):** If $S_T > 0.50$, target 100% Wind Microcap (`1`); if $S_T < 0.50$, target 100% CSI 300 Total Return (`0`). Exact ties (`0.50`) or missing values carry forward the prior signal; the portfolio initializes in CSI 300 on December 31, 2013.
+- **Execution (T+1 close):** Rebalancing occurs at the next session's close. Two-way nominal turnover is $\text{TO}_t = 2\,|w^{\text{close}}_t - w^{\text{ret}}_t|$ (200% on a full style switch), incurring a **10 bps one-way fee per equity leg** ($f = 0.001$, or 20 bps per full switch).
+- **Return Accrual (T+2):** Net daily portfolio return is $r^{\text{net}}_t = (1 + w^{\text{ret}}_t r_{\text{micro},t} + (1 - w^{\text{ret}}_t) r_{\text{csi},t})(1 - f \cdot \text{TO}_t) - 1$.
 
 Our primary equity benchmark is a **50/50 Daily Rebalanced** portfolio of Wind Microcap and CSI 300 TR. Because equity style rotation cannot hedge systemic cross-market deleveraging (when microcap–large-cap correlation spikes toward one), we evaluate a **Core-Satellite Gold Overlay** combining $(1-w_G)$ in net-of-fee Combined Rotation with $w_G \in \{10\%, 20\%, 25\%, 30\%, 40\%, 50\%\}$ in daily-rebalanced `AU9999.SGE`, benchmarked against a matched $w_G$-gold / $(1-w_G)$ 50/50 mix.
 
@@ -95,6 +97,7 @@ Combined Rotation compounds capital **79.0×** (vs. 12.5× for 50/50 and 47.9× 
 ### 3.2 Regime Resilience and Calendar-Year Consistency
 
 A critical concern in Chinese equity backtests is dependence on the 2015 retail boom-bust cycle. While Combined Rotation earned **+294.96%** in 2015 (vs. +90.61% for 50/50), excluding 2015 entirely leaves strong compounding: from **January 2016 through April 2026**, Combined Rotation still grew **11.13×** compared with **3.92×** for 50/50 and **8.16×** for Pure Microcap. Furthermore, Combined Rotation outperformed the 50/50 benchmark in **all 13 calendar years (2014–2026 YTD)**:
+
 - **Broad Bear Markets:** Limited losses to **−6.81%** in 2018 (vs. −18.26% for 50/50 and −23.64% for CSI 300) and stayed positive in 2022 (**+1.80%** vs. −3.11% for 50/50).
 - **Early-2024 Quant/DMA Crash:** Shifted defensively ahead of cascading liquidations, holding January–February 2024 maximum drawdown to **−9.93%** versus **−46.73%** for Wind Microcap and **−26.96%** for 50/50; full-year 2024 return reached **+34.06%** (full-year MDD −17.06%) versus +10.00% for Pure Microcap and +16.72% for 50/50.
 
@@ -103,6 +106,7 @@ A critical concern in Chinese equity backtests is dependence on the 2015 retail 
 ### 3.3 Robustness Tests and Transaction Cost Stress Analysis
 
 We conduct three formal robustness and implementation stress tests:
+
 1. **Fee-Adjusted Execution Replay:** Replaying archived signals through a standalone mark-to-market accounting engine—which charges 10 bps per leg on *both* the active strategy and the 50/50 benchmark's daily rebalancing—produces **42.74%** vs. **22.64%** CAGR (relative wealth CAGR **16.38%**). The +20 bps difference relative to Table 1's 42.54% stems solely from inheriting the pre-2014 signal position on Day 1 rather than forcing an initial CSI 300 holding.
 2. **Weekly vs. Monthly Flow-Basket Membership:** Updating the active-flow microcap basket weekly (prior trading week-end close) instead of monthly *reduces* total switches from **207 to 193** (15.65× one-way turnover), raises CAGR from **42.54% to 43.74%**, cuts MDD from **−32.27% to −30.18%**, and improves Sharpe (**1.62 → 1.67**) and Calmar (**1.32 → 1.45**)—confirming parameter robustness rather than fragile monthly overfitting.
 3. **Turnover and Transaction Cost Sensitivity:** Over 12.33 years, the baseline Combined strategy executes **207 style switches** (**16.79×** annualized one-way turnover; average holding period **14.4 trading days**), generating a −4.87% annual drag at 10 bps (gross 0 bp CAGR = 47.41%). Table 2 evaluates net performance up to 75 bps one-way cost.
@@ -145,6 +149,7 @@ At an illustrative **60% Equity Rotation / 40% Gold** allocation (selected for r
 ### 3.5 Microcap Return Anatomy and Rebalancing Attribution
 
 Independent bottom-up reconstruction from January 2010 explains why microcap excess returns are so heavily concentrated at the bottom tier:
+
 - **Extreme Size Cliff:** Reconstructed bottom-400 gross CAGR is **47.80%** versus **19.69%** for ranks 401–800.
 - **Right-Tail Lottery Distribution:** Across monthly stock-months ($N=76,476$ vs. $76,700$), bottom-400 stocks display more than triple the skewness (**9.68** vs. **3.01**), higher 99th-percentile monthly return (**54.97%** vs. **46.54%**), and higher incidence of $>50\%$ monthly surges (**1.21%** vs. **0.83%**).
 - **Rebalancing Frequency Attribution:** Decomposing annualized log-return gains from faster rebalancing shows **+8.84% p.a.** moving from quarterly to monthly (+9.81% constituent replacement, −0.97% equal-weight reset) and **+7.76% p.a.** from monthly to weekly (+11.88% replacement, −4.12% reset), whereas weekly to daily turns slightly negative (**−0.54% p.a.**) as **+1.52%** replacement gain is outweighed by **−2.06%** daily reweighting drag—indicating that weekly-to-monthly reconstitution captures the bulk of the structural premium without excessive churn.
@@ -158,6 +163,7 @@ Independent bottom-up reconstruction from January 2010 explains why microcap exc
 ### 4.1 Implications for Institutional Portfolio Management
 
 Translating these empirical findings into a live mandate requires three practical adaptations:
+
 1. **Risk-Budgeted Multi-Asset Sizing:** Rather than optimizing gold weight in-sample, managers should calibrate $w_G$ directly to mandate volatility or drawdown budgets (e.g., 30%–40% gold to target ~16%–18% volatility and ~20%–24% max drawdown).
 2. **Turnover and Whipsaw Mitigation:** Because binary `0/1` switching around a 0.50 threshold generates 16.79× annual turnover, live portfolios should introduce a **hysteresis buffer** (e.g., enter microcaps above 0.55, exit below 0.45) or **continuous score-proportional allocation** to cut transaction drag while keeping exposure responsive.
 3. **Executable Instruments and Staggered Trading:** The large-cap sleeve can be executed almost frictionlessly via liquid CSI 300 ETFs or index futures (`IF`). The microcap sleeve—lacking a liquid single-ticker ETF—should employ liquidity-screened baskets executed via multi-day VWAP/TWAP schedules to stay safely below the **22.0 bps** one-way breakeven against static microcaps.
@@ -165,6 +171,7 @@ Translating these empirical findings into a live mandate requires three practica
 ### 4.2 Honest Assessment of Limitations
 
 Five data and market-structure caveats temper direct extrapolation of backtest returns:
+
 1. **Index Backfill History:** Wind launched `8841431.WI` live in **March 2021**; earlier values are backfilled. Although post-2021 live performance remained robust (outperforming 50/50 every year from 2021 through April 2026), pre-2021 results carry standard backfill caveats.
 2. **Reconstruction Tracking Error:** Our locally simulated bottom-400 series achieves **99.49%** daily correlation with `8841431.WI` but **3.48% annualized tracking error** (largest single-day deviation on July 10, 2015: +9.89% simulated vs. +6.13% Wind), driven by missing historical suspension/resumption and standalone delisting-risk warning records; zero-return imputation for missing sessions can understate reopening gaps and delisting losses.
 3. **Fixed-Snapshot Sector Classification:** Shenwan Level-1 industries are backfilled from a fixed snapshot, introducing mild look-ahead risk into the industry diffusion sub-indicator ($B^{\text{Ind}}_t$).

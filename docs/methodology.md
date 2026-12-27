@@ -32,10 +32,12 @@ Five daily sub-indicators are grouped into two equally weighted dimensions:
 | **Active Order Flow (50%)** | **Relative Flow Momentum (20D)** | Daily strength spread (`micro_strength - csi_strength`) minus its strictly lagged 20-day moving average (minimum 10 valid observations), smoothed with $\text{EMA}_{10}$. |
 
 ### Active-Flow Basket Membership
+
 - **Monthly Baseline (`--flow-frequency monthly`, default):** Uses the bottom-400 microcap constituents ranked at the **final trading close of the previous calendar month** for the entire current month. The large-cap control group uses exact daily CSI 300 constituents (`000300.SH_members`).
 - **Weekly Sensitivity (`--flow-frequency weekly`):** Uses the bottom-400 constituents ranked at the **final trading close of the previous traded calendar week** (automatically carrying forward across full-week market holidays). This flag only alters the active-flow microcap basket.
 
 ### Causal Percentile Scoring
+
 - Each of the five sub-indicators is converted into a strictly causal trailing **5-year** percentile rank (`[t - 5Y, t)`), excluding observation $t$ itself, requiring at least **252 valid prior observations**, and applying mid-rank (`0.5` weight) tie-breaking.
 - Within-group scores are equal-weighted averages (`width_score` over 3 breadth percentiles; `flow_score` over 2 flow percentiles).
 - The composite score is `combined_score = 0.5 * width_score + 0.5 * flow_score`.
@@ -45,10 +47,10 @@ Five daily sub-indicators are grouped into two equally weighted dimensions:
 ## 3. Style-Rotation Backtest Engine
 
 - **Initialization:** Initial NAV is `1.0` on `2013-12-31`, initialized in 100% CSI 300 Total Return (`weight = 0`).
-- **Strict $T \to T+1 \to T+2$ Lag:**
-  - **Day $T$ close:** Score $S_T > 0.50 \implies \text{target} = 1$ (100% Wind Microcap `8841431.WI`); $S_T < 0.50 \implies \text{target} = 0$ (100% CSI 300 Total Return `H00300.CSI`). Exact ties (`0.50`) or missing scores carry forward the previous target.
-  - **Day $T+1$ close:** Portfolio rebalances to day $T$'s target weight (`close_weight = target.shift(1)`). Two-way nominal turnover is $\text{TO}_t = 2 \cdot |w^{\text{close}}_t - w^{\text{ret}}_t|$ (200% on a full style switch), incurring `one_way_fee = 0.001` (10 bps per leg, or 20 bps per full switch).
-  - **Day $T+2$:** Portfolio accrues index returns under the newly executed weight (`return_weight = target.shift(2)`):
+- **Strict T → T+1 → T+2 Lag:**
+  - **Day T close:** Score $S_T > 0.50 \implies \text{target} = 1$ (100% Wind Microcap `8841431.WI`); $S_T < 0.50 \implies \text{target} = 0$ (100% CSI 300 Total Return `H00300.CSI`). Exact ties (`0.50`) or missing scores carry forward the previous target.
+  - **Day T+1 close:** Portfolio rebalances to day $T$'s target weight (`close_weight = target.shift(1)`). Two-way nominal turnover is $\text{TO}_t = 2 \cdot |w^{\text{close}}_t - w^{\text{ret}}_t|$ (200% on a full style switch), incurring `one_way_fee = 0.001` (10 bps per leg, or 20 bps per full switch).
+  - **Day T+2:** Portfolio accrues index returns under the newly executed weight (`return_weight = target.shift(2)`):
     $$r^{\text{net}}_t = \left(1 + w^{\text{ret}}_t r_{\text{micro},t} + (1 - w^{\text{ret}}_t) r_{\text{csi},t}\right)(1 - f \cdot \text{TO}_t) - 1$$
 - **Benchmark & Metrics:** The primary equity benchmark is a daily rebalanced **50/50** portfolio of Wind Microcap and CSI 300 Total Return. CAGR uses exact calendar days ($\text{NAV}_T^{365.25/\Delta d} - 1$); annualized volatility scales daily return standard deviation by $\sqrt{252}$.
 

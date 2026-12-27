@@ -21,7 +21,7 @@
 
 China's A-share microcap universe—the smallest 400 non-ST stocks by total market capitalization—has historically delivered an extraordinary size premium (**36.87% CAGR**, `47.9×` wealth growth from December 2013 to April 2026). Yet registration-based IPO reforms, stricter delisting enforcement, and crowded leveraged quantitative positioning have sharply deepened left-tail crash risk, highlighted by a **−46.73%** peak-to-trough collapse during the early-2024 quant/DMA liquidity unwind.
 
-This repository implements, validates, and stress-tests an auditable, strictly causal (**$T \to T+1 \to T+2$**) three-pillar strategy—**Capture, Rotate, Diversify**:
+This repository implements, validates, and stress-tests an auditable, strictly causal (**T → T+1 → T+2**) three-pillar strategy—**Capture, Rotate, Diversify**:
 
 1. **Capture:** Reconstruct the bottom-400 microcap universe from 43M+ daily A-share records (2009–2026) and decompose its structural premium (size cliff, right-tail lottery skewness, and rebalancing attribution).
 2. **Rotate:** Dynamically switch between the **Wind Microcap Index (`8841431.WI`)** and **CSI 300 Total Return (`H00300.CSI`)** using two independent observable signal dimensions: **Market Breadth (50%)** and **Marginal Active Order Flow (50%)**, normalized via strictly causal trailing 5-year percentiles.
@@ -31,9 +31,9 @@ This repository implements, validates, and stress-tests an auditable, strictly c
 
 ## Key Empirical Highlights (Dec 2013 – Apr 2026)
 
-*Backtest spans 2,997 trading days with strict $T \to T+1 \to T+2$ execution lag and 10 bps one-way transaction costs (20 bps per full switch). Sharpe and Sortino ratios use $R_f = 2.0\%$.*
+*Backtest spans 2,997 trading days with strict T → T+1 → T+2 execution lag and 10 bps one-way transaction costs (20 bps per full switch). Sharpe and Sortino ratios use Rf = 2.0%.*
 
-| Portfolio / Strategy | CAGR | Ann. Vol | Max Drawdown | Calmar | Sharpe ($R_f=2\%$) | Sortino ($R_f=2\%$) | Wealth Mult. |
+| Portfolio / Strategy | CAGR | Ann. Vol | Max Drawdown | Calmar | Sharpe (Rf=2%) | Sortino (Rf=2%) | Wealth Mult. |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | **Combined Rotation (Dual-Dimension)** | **42.54%** | **25.01%** | **−32.27%** | **1.32** | **1.62** | **2.30** | **79.0×** |
 | **60% Rotation + 40% Gold (Illustrative)** | **30.96%** | **16.21%** | **−21.49%** | **1.44** | **1.79** | **2.59** | **27.8×** |
@@ -183,7 +183,7 @@ python scripts/generate_charts.py --run-dir outputs/run-<timestamp> --out-dir as
 - **Index Backfill History:** Wind launched `8841431.WI` live in March 2021; earlier levels are backfilled (post-2021 live years still outperformed 50/50 in every year through April 2026).
 - **Reconstruction Tracking Error:** Our locally simulated bottom-400 index achieves **99.49%** daily correlation with `8841431.WI` and **3.48%** annualized tracking error (largest deviation on `2015-07-10`) due to missing standalone historical suspension/resumption and delisting-risk warning tables.
 - **Fixed-Snapshot Industry Mapping:** Shenwan Level-1 industries are backfilled from a fixed snapshot, introducing mild look-ahead risk into the industry diffusion sub-indicator.
-- **Execution Friction & Capacity:** A-share daily `±10% / ±20%` price limits can constrain $T+1$ exits during extreme microcap sell-offs; live institutional mandates should add hysteresis buffers (e.g., `0.55 / 0.45`) or continuous score weighting and execute microcap baskets via multi-day VWAP/TWAP to stay below the **22.0 bps** one-way microcap breakeven.
+- **Execution Friction & Capacity:** A-share daily `±10% / ±20%` price limits can constrain T+1 exits during extreme microcap sell-offs; live institutional mandates should add hysteresis buffers (e.g., `0.55 / 0.45`) or continuous score weighting and execute microcap baskets via multi-day VWAP/TWAP to stay below the **22.0 bps** one-way microcap breakeven.
 - **Not Investment Advice:** This repository is strictly for quantitative research and educational purposes. Historical backtest performance does not guarantee future results.
 
 ---
